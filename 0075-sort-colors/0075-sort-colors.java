@@ -1,0 +1,38 @@
+class Solution {
+    public void sortColors(int[] nums)
+    {
+        int start = 0;
+        int mid = 0;
+        int end = nums.length-1;
+        
+        // Start se 0 aur mid se 1 ko aur end se 2 ko arrange karenge
+        while(mid<=end)
+        {
+            if(nums[mid] == 0)
+            {
+                int temp = nums[start];
+                nums[start] = nums[mid];
+                nums[mid] = temp;
+
+                start++;
+                mid++;
+            }
+            else if(nums[mid] == 1)
+            {
+                // 1 already mid mein hai, bas aage badhenge
+                mid++;
+            }
+           else
+            {
+                // 2 ko end par bhej rahe hain
+                int temp = nums[mid];
+                nums[mid] = nums[end];
+                nums[end] = temp;
+
+                end--;
+            }
+        }
+
+        // Jab mid, end se aage nikal jayega tab array sort ho jayega
+    }
+}
